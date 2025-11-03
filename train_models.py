@@ -47,7 +47,7 @@ def train_lstm_model():
     available_features = [col for col in feature_columns if col in df.columns]
     
     if len(available_features) < 5:
-        print(f"   ⚠️  Warning: Only {len(available_features)} features available: {available_features}")
+        print(f"   [WARNING] Only {len(available_features)} features available: {available_features}")
         print(f"   Available columns: {list(df.columns)}")
         # Fallback: use whatever numeric columns we have
         numeric_cols = df.select_dtypes(include=['float64', 'int64']).columns.tolist()

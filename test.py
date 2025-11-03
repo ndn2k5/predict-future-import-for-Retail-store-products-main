@@ -26,21 +26,21 @@ try:
     cnn.build_model()
     cnn.compile_model()
     
-    print("   ✅ CNN Model built successfully")
+    print("   [OK] CNN Model built successfully")
     print(f"   Architecture: MobileNetV2 + Custom Head")
     print(f"   Input shape: ({cnn.img_height}, {cnn.img_width}, 3)")
     print(f"   Total parameters: {cnn.model.count_params():,}")
 except Exception as e:
-    print(f"   ❌ Error: {e}")
+    print(f"   [ERROR] {e}")
 
 # Test LSTM Model
-print("\n📦 Testing LSTM Model...")
+print("\n[TEST] Testing LSTM Model...")
 try:
     lstm = LSTMTextRecognizer(sequence_length=10, num_features=5)
     lstm.build_model()
     lstm.compile_model()
     
-    print("   ✅ LSTM Model built successfully")
+    print("   [OK] LSTM Model built successfully")
     print(f"   Architecture: Stacked LSTM with Attention")
     print(f"   Input shape: ({lstm.sequence_length}, {lstm.num_features})")
     print(f"   Total parameters: {lstm.model.count_params():,}")
@@ -57,7 +57,7 @@ try:
     dummy_img = Image.new('RGB', (800, 1000), color='white')
     result = cnn.predict_invoice_data(dummy_img)
     
-    print("   ✅ CNN Prediction successful")
+    print("   [OK] CNN Prediction successful")
     print(f"   Invoice ID: {result['invoice_id']}")
     print(f"   Store: {result['store_name']}")
     print(f"   Products detected: {len(result['products'])}")
@@ -66,7 +66,7 @@ except Exception as e:
     print(f"   ❌ Error: {e}")
 
 # Test LSTM Prediction
-print("\n📊 Testing LSTM Prediction...")
+print("\n[TEST] Testing LSTM Prediction...")
 try:
     # Create dummy invoice history
     dummy_history = []
@@ -84,17 +84,17 @@ try:
     
     prediction = lstm.predict_quantity(dummy_history)
     
-    print("   ✅ LSTM Prediction successful")
+    print("   [OK] LSTM Prediction successful")
     print(f"   Predicted quantity: {prediction['predicted_quantity']} products")
     print(f"   Trend: {prediction['trend']}")
     print(f"   Confidence: {prediction['confidence']:.2%}")
 except Exception as e:
-    print(f"   ❌ Error: {e}")
+    print(f"   [ERROR] {e}")
 
 print("\n" + "="*70)
-print("✅ ALL TESTS COMPLETED")
+print("[SUCCESS] ALL TESTS COMPLETED")
 print("="*70)
-print("\n💡 Next steps:")
+print("\n[INFO] Next steps:")
 print("   1. Run: python data/generate_dataset.py  (to create dataset)")
 print("   2. Run: python train_models.py          (to train models)")
 print("   3. Run: python app.py                   (to start web app)")

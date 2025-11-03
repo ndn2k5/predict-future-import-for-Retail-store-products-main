@@ -159,7 +159,7 @@ class LSTMTextRecognizer:
         historical_avg = self._calculate_avg_quantity(recent_invoices)
         trend = self._analyze_trend(recent_invoices)
         
-        print(f"   📊 Historical Analysis:")
+        print(f"   [ANALYSIS] Historical Analysis:")
         print(f"      Average quantity: {historical_avg:.1f} products")
         print(f"      Trend: {trend}")
         
@@ -181,7 +181,7 @@ class LSTMTextRecognizer:
         
         if prediction_error_ratio > 0.5:  # Prediction is more than 50% off
             # Model is likely untrained, use statistical prediction
-            print(f"   ⚠️  Model prediction differs significantly from historical avg")
+            print(f"   [WARNING] Model prediction differs significantly from historical avg")
             print(f"   Using statistical forecast instead...")
             
             if trend == 'increasing':

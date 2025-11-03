@@ -30,13 +30,13 @@ def initialize_models():
         cnn_model = CNNInvoiceDetector(img_height=224, img_width=224)
         if CNN_MODEL_PATH.exists():
             cnn_model.load_model(str(CNN_MODEL_PATH))
-            print(f"   ✅ Loaded CNN weights from {CNN_MODEL_PATH.name}")
+            print(f"   [OK] Loaded CNN weights from {CNN_MODEL_PATH.name}")
         else:
             cnn_model.build_model()
             cnn_model.compile_model()
-            print("   ⚠️  Pre-trained CNN weights not found; using freshly initialized model")
+            print("   [WARNING] Pre-trained CNN weights not found; using freshly initialized model")
     except Exception as exc:
-        print(f"   ⚠️  Unable to load CNNInvoiceDetector: {exc}")
+        print(f"   [WARNING] Unable to load CNNInvoiceDetector: {exc}")
         cnn_model = CNNInvoiceDetector(img_height=224, img_width=224)
         cnn_model.build_model()
         cnn_model.compile_model()
@@ -48,13 +48,13 @@ def initialize_models():
         lstm_model = LSTMTextRecognizer(sequence_length=10, num_features=5)
         if LSTM_MODEL_PATH.exists():
             lstm_model.load_model(str(LSTM_MODEL_PATH))
-            print(f"   ✅ Loaded LSTM weights from {LSTM_MODEL_PATH.name}")
+            print(f"   [OK] Loaded LSTM weights from {LSTM_MODEL_PATH.name}")
         else:
             lstm_model.build_model()
             lstm_model.compile_model()
-            print("   ⚠️  Pre-trained LSTM weights not found; using freshly initialized model")
+            print("   [WARNING] Pre-trained LSTM weights not found; using freshly initialized model")
     except Exception as exc:
-        print(f"   ⚠️  Unable to load LSTMTextRecognizer: {exc}")
+        print(f"   [WARNING] Unable to load LSTMTextRecognizer: {exc}")
         lstm_model = LSTMTextRecognizer(sequence_length=10, num_features=5)
         lstm_model.build_model()
         lstm_model.compile_model()
@@ -77,7 +77,7 @@ def get_cnn_model():
                 cnn_model.build_model()
                 cnn_model.compile_model()
         except Exception as exc:
-            print(f"   ⚠️  Fallback to fresh CNNInvoiceDetector due to: {exc}")
+            print(f"   [WARNING] Fallback to fresh CNNInvoiceDetector due to: {exc}")
             cnn_model = CNNInvoiceDetector(img_height=224, img_width=224)
             cnn_model.build_model()
             cnn_model.compile_model()
@@ -97,7 +97,7 @@ def get_lstm_model():
                 lstm_model.build_model()
                 lstm_model.compile_model()
         except Exception as exc:
-            print(f"   ⚠️  Fallback to fresh LSTMTextRecognizer due to: {exc}")
+            print(f"   [WARNING] Fallback to fresh LSTMTextRecognizer due to: {exc}")
             lstm_model = LSTMTextRecognizer(sequence_length=10, num_features=5)
             lstm_model.build_model()
             lstm_model.compile_model()
